@@ -152,75 +152,45 @@ using namespace std;
 // }
 // //quick sort
 
-// void quicksort(int arr[],int l,int u)
-// {
-//   if (l<u)
-//   {
-//    int start=l;
-//    int end=u;
-//    int pivot=arr[l];
-//    while (start<end)
-//    {
-//      while (arr[start]<=pivot)
-//      {
-//         start++;
-//      }
-//      while (arr[end]>pivot)
-//      {
-//         end--;
-//      }
-//      if (start<end)
-//      {
-//         int temp=arr[start];
-//         arr[start]=arr[end];
-//         arr[end]=temp;
-//      }
-//    }
-//    int temp=arr[l];
-//    arr[l]=arr[end];
-//    arr[end]=temp;
-//    quicksort(arr,l,end-1);
-//    quicksort(arr,end+1,u);
-//   }
 
+// int partition(int arr[], int l, int u)
+// {
+//     int pivot = arr[l];
+//     int start = l;
+//     int end = u;
+
+//     while (start < end)
+//     {
+//         while (arr[start] <= pivot)
+//         {
+//             start++;
+//         }
+//         while (arr[end] > pivot)
+//         {
+//             end--;
+//         }
+//         if (start < end)
+//         {
+//             int temp = arr[start];
+//             arr[start] = arr[end];
+//             arr[end] = temp;
+//         }
+//     }
+//     int temp = arr[l];
+//     arr[l] = arr[end];
+//     arr[end] = temp;
+//     return end;
 // }
 
-// int partition(int arr[],int l,int u)
+// void quicksort(int arr[], int l, int u)
 // {
-// int pivot=arr[l];
-// int start=l;
-// int end=u;
-// while (start<end)
-// {
-//     while (arr[start]<=pivot)
+//     if (l < u)
 //     {
-//         start++;
-//     }
-//     while (arr[end]>pivot)
-//     {
-//         end--;
-//     }
-//     if (start<end)
-//     {
-//         int temp=arr[start];
-//         arr[start]=arr[end];
-//         arr[end]=temp;
+//         int loc = partition(arr, l, u);
+//         quicksort(arr, l, loc - 1);
+//         quicksort(arr, loc + 1, u);
 //     }
 // }
-// int temp=arr[l];
-// arr[l]=arr[end];
-// arr[end]=temp;
-// return end;
-// }
-// void quicksort(int arr[],int l, int u)
-// {
-//    if (l<u)
-//    {
-//     int loc=partition(arr,l,u);
-//      quicksort(arr,l,loc-1);
-//      quicksort(arr,loc+1,u);
-//    }
-
 // }
 // int main()
 // {
@@ -1871,7 +1841,7 @@ using namespace std;
 //  {
 //     if(board[i][j]==1)
 //     {
-       
+
 //         return false;
 //     }
 //     i-=1;
