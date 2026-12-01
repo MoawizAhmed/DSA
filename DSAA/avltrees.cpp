@@ -70,52 +70,52 @@ node* rotateleft(node* x)
     return y;
 }
 
-node* insert(node* root,int value)
-{
-    if(root=nullptr)
-    {
-        return createnode(value);
-    }
-    else if(value<root->value)
-    {
-    root->left=insert(root->left,value);
-    }
-    else if(value>root->value)
-    {
-        root->right=insert(root->right,value);
-    }
-    else
-    {
-        return root;
-    }
+ node* insert(node* root,int value)
+ {
+     if(root=nullptr)
+     {
+         return createnode(value);
+     }
+     else if(value<root->value)
+     {
+     root->left=insert(root->left,value);
+     }
+     else if(value>root->value)
+     {
+         root->right=insert(root->right,value);
+     }
+     else
+     {
+         return root;
+     }
 
     updateheight(root);
-    int balance=getbalance(root);
+     int balance=getbalance(root);
 
-    //ll
-    if(balance > 1 && value < root->left->value)
-    {
-        return rotateright(root);
-    }
-    //rr
-    if(balance < -1 && value > root->right->value)
-    {
-        return rotateleft(root);
-    }
-    //lr
-    if(balance > 1 && value > root->left->value)
-    {
-        root->left=rotateleft(root->left);
-        return rotateright(root);
-    }
-    //rl
-    if(balance < -1 && value < root->right->value)
-    {
-        root->right=rotateright(root->right);
-        return rotateleft(root);
-    }
-    return root;
-}
+     //ll
+     if(balance > 1 && value < root->left->value)
+     {
+         return rotateright(root);
+     }
+     //rr
+     if(balance < -1 && value > root->right->value)
+     {
+         return rotateleft(root);
+     }
+     //lr
+     if(balance > 1 && value > root->left->value)
+     {
+         root->left=rotateleft(root->left);
+         return rotateright(root);
+     }
+     //rl
+     if(balance < -1 && value < root->right->value)
+     {
+         root->right=rotateright(root->right);
+         return rotateleft(root);
+     }
+     return root;
+ }
 node* findMin(node* root) {
 
     while (root->left != NULL)
@@ -153,7 +153,7 @@ node* deletee(node* root,int value)
     root->right=deletee(root->right,temp->value);
      
  }
- if(root=nullptr)
+ if(root==nullptr)
  {
     return nullptr;
  }
@@ -171,7 +171,7 @@ node* deletee(node* root,int value)
  //lr
  if(getbalance(root) > 1 && getbalance(root->left) < 0)
  {
-    root->left=rotateleft(root->right);
+    root->left=rotateleft(root->left);
     return rotateright(root);
  }
  //rl
@@ -186,3 +186,5 @@ int main()
 {
     return 0;
 }
+
+
