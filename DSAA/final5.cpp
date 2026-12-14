@@ -422,31 +422,158 @@ void radixsort(string arr[], int n)
         place *= 10;
     }
 }
+class minheaps
+{
+    int* arr;
+    int size;
+    int capacity;
+public:
+    minheaps(int capacity)
+    {
+        this->capacity = capacity;
+        arr = new int[capacity];
+        size = 0;
+    }
+    int getparent(int i) { return (i - 1) / 2; }
+    int getrightchild(int i) { return i * 2 + 2; }
+    int getleftchild(int i) { return i * 2 + 1; }
+    void heapifyup(int i)
+    {
+        while (i > 0)
+        {
+            int parent = getparent(i);
+            if (arr[parent] > arr[i])
+            {
+                int temp = arr[parent];
+                arr[parent] = arr[i];
+                arr[i] = temp;
+                i = parent;
+            }
+            else
+            {
+                return;
+            }
+        }
+    }
+    void heapifydown(int i)
+    {
+        int l = getleftchild(i);
+        int r = getrightchild(i);
+        int smallest = i;
+        while (true)
+        {
+            smallest = i;
+            l = getleftchild(i);
+            r = getrightchild(i);
+            if (l < size && arr[l] < arr[smallest])
+            {
+                smallest = l;
+            }
+            if (r < size && arr[r] < arr[smallest])
+            {
+                smallest = r;
+            }
+
+            if (smallest != i)
+            {
+                int temp = arr[smallest];
+                arr[smallest] = arr[i];
+                arr[i] = temp;
+                i = smallest;
+            }
+            else
+            {
+                return;
+            }
+        }
+    }
+    void insert(int value)
+    {
+        if (size == capacity)
+        {
+            cout << "heap is full" << endl;
+            return;
+        }
+        arr[size++] = value;
+        heapifyup(size - 1);
+    }
+    void remove()
+    {
+        if (size == 0)
+        {
+            cout << "heap is empty " << endl;
+            return;
+        }
+        arr[0] = arr[size - 1];
+        size--;
+        heapifydown(0);
+    }
+    void buildheap(int arrp[], int n)
+    {
+        this->size = n;
+        for (int i = 0; i < n; i++)
+        {
+            arr[i] = arrp[i];
+        }
+        for (int i = (n / 2) - 1; i >= 0; i--)
+        {
+            heapifydown(i);
+        }
+    }
+    void heapsort()
+    {
+        int originalsize=size;
+        for (int i = size - 1; i >= 0; i--)
+        {
+            int temp = arr[0];
+            arr[0] = arr[i];
+            arr[i] = temp;
+            size--;
+            heapifydown(0);
+        }
+        size=originalsize;
+    }
+    void display()
+    {
+        for (int i = 0; i < size; i++)
+        {
+            cout << arr[i] << " ";
+        }
+    }
+};
+
 int main()
 {
-    string arr[10] = { "Kindness", "Politeness", "Understandable", "Empathy", "Knowledge",
-     "Gratitude", "Patience", "Righteous", "Appreciate", "Easy" };
+    // string arr[10] = { "Kindness", "Politeness", "Understandable", "Empathy", "Knowledge",
+    //  "Gratitude", "Patience", "Righteous", "Appreciate", "Easy" };
 
-    radixsort(arr, 10);
-    for (int i = 0; i < 10; i++)
-    {
-        cout << arr[i] << " ";
-    }
+    // radixsort(arr, 10);
+    // for (int i = 0; i < 10; i++)
+    // {
+    //     cout << arr[i] << " ";
+    // }
 
-    hashtable h;
-    for (int i = 0; i < 10; i++)
-    {
-        h.insert(arr[i]);
-    }
+    // hashtable h;
+    // for (int i = 0; i < 10; i++)
+    // {
+    //     h.insert(arr[i]);
+    // }
+    // h.display();
+    // if (h.search("Empathy") == -1)
+    // {
+    //     cout << "Does not exists";
+    // }
+    // else
+    // {
+    //     cout << "exists";
+    // }
+    minheaps h(7);
+    h.insert(8);
+    h.insert(9);
+    h.insert(10);
+    h.insert(1);
+    h.insert(2);
+    h.remove();
     h.display();
-    if (h.search("Empathy") == -1)
-    {
-        cout << "Does not exists";
-    }
-    else
-    {
-        cout << "exists";
-    }
-
     return 0;
 }
