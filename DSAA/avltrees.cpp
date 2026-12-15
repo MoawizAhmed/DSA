@@ -32,7 +32,7 @@ int getheight(node* root)
 }
 void updateheight(node* root)
 {
-    1 + max(getheight(root->left), getheight(root->right));
+    root->height = 1 + max(getheight(root->left), getheight(root->right));
 }
 int getbalance(node* root)
 {

@@ -263,11 +263,11 @@ public:
         this->w = w;
     }
 };
-void sortedges(edge arr[], int V)
+void sortedges(edge arr[], int E)
 {
-    for (int i = 0; i < V - 1; i++)
+    for (int i = 0; i < E - 1; i++)
     {
-        for (int j = 0; j < V - 1 - i; j++)
+        for (int j = 0; j < E - 1 - i; j++)
         {
             if (arr[j].w > arr[j + 1].w)
             {
@@ -295,7 +295,7 @@ void kruskal(edge arr[], int V, int E)
     {
         parent[i] = i;
     }
-    sortedges(arr, V);
+    sortedges(arr, E);
     int count = 0;
     int total = 0;
     for (int i = 0; i < E && count < V - 1; i++)
